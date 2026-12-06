@@ -46,6 +46,8 @@ export class HttpError extends Error {
 
 const DEFAULT_RETRY_429_MAX_ATTEMPTS = 5;
 const DEFAULT_RETRY_AFTER_MS = 1000;
+// The queue runs one request at a time: a response that never arrives would block it forever.
+export const REQUEST_TIMEOUT_MS = 30_000;
 
 function createQueueState(): QueueState {
   return {
@@ -171,6 +173,7 @@ export class QueuedHttpClient {
         ? JSON.stringify(queueItem.config.data)
         : undefined,
       credentials: "include",
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     };
 
     const response = await fetch(url, payload);
