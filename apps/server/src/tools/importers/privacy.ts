@@ -83,7 +83,9 @@ export class PrivacyImporter implements HistoryImporter<"privacy"> {
         60,
       );
       const currentImportDuplicate = finalInfos.find(
-        (e) => Math.abs(e.played_at.getTime() - date.getTime()) <= 60 * 1000,
+        (e) =>
+          e.id === item.track.id &&
+          Math.abs(e.played_at.getTime() - date.getTime()) <= 60 * 1000,
       );
       if (duplicate.length > 0 || currentImportDuplicate) {
         logger.info(
