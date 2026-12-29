@@ -31,10 +31,10 @@ type ReleaseRow = {
   days: number | null;
 };
 
-export const countsOf = (albums: { days: number | null }[]) => {
-  const known = albums.flatMap(({ days }) => (days === null ? [] : [days]));
+export const countsOf = (items: { days: number | null }[]) => {
+  const known = items.flatMap(({ days }) => (days === null ? [] : [days]));
   return {
-    releases: albums.length,
+    releases: items.length,
     dayOne: known.filter((days) => days === 0).length,
     firstWeek: known.filter((days) => days <= FIRST_WEEK_DAYS).length,
     medianDays: median(known),
@@ -241,13 +241,14 @@ export const getReleases = async (
     await historyStart(user),
   );
   const [songs, albums] = await Promise.all([
-    topSongsWithAlbum(released(period.songs), nb).then((top) =>
-      withDelays(user, "id", top, startDay),
-    ),
+    withDelays(user, "id", released(period.songs), startDay),
     withDelays(user, "albumId", released(period.albums), startDay),
   ]);
   const topAlbums = albums.sort(byPlays).slice(0, nb);
-  const albumDocs = await findAlbums(topAlbums.map((album) => album.id));
+  const [topSongs, albumDocs] = await Promise.all([
+    topSongsWithAlbum(songs, nb),
+    findAlbums(topAlbums.map((album) => album.id)),
+  ]);
   const row = ({ plays, releaseDate, firstPlay, days }: ReleaseRow) => ({
     plays,
     releaseDate,
@@ -255,13 +256,14 @@ export const getReleases = async (
     days,
   });
   return {
-    songs: songs.map((song) => ({ track: song.track, ...row(song) })),
+    songs: topSongs.map((song) => ({ track: song.track, ...row(song) })),
     albums: keepOrder(
       topAlbums.map((album) => album.id),
       albumDocs,
       (album, index) => ({ album, ...row(topAlbums[index]!) }),
     ),
     counts: countsOf(albums),
+    songCounts: countsOf(songs),
   };
 };
 

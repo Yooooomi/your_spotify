@@ -21,6 +21,7 @@ import ItemRow, { ArtistNames, RowsSkeleton } from "../../components/ItemRow";
 import { NB_SHOWN, seeAll } from "../../components/ListPage";
 import PageHero from "../../components/PageHero";
 import {
+  countsNote,
   releaseAlbumRow,
   releaseEmpty,
   releaseSongRow,
@@ -868,11 +869,16 @@ export default function Recap() {
         <div className={clsx("ruled-columns", s.work, s.even)}>
           <Section
             title={`Songs released in ${year}`}
-            info={`Songs released in ${year} that you played this year, most played first. A song counts from its earliest version, often the single.`}
+            info={`Songs released in ${year} that you played this year, most played first. A song counts from its earliest version, often the single. Day one: first played on the release day`}
             link={seeAll(
               releases?.songs,
               `/recap/releases?year=${year}&tab=songs`,
             )}>
+            {releases && releases.songCounts.releases > 0 && (
+              <Text element="p" size="normal" greyed className={s.note}>
+                {withNums(countsNote(releases.songCounts))}
+              </Text>
+            )}
             {releases ? (
               releases.songs.length > 0 ? (
                 releases.songs.slice(0, NB_SHOWN).map(releaseSongRow)
@@ -894,9 +900,7 @@ export default function Recap() {
             )}>
             {releases && releases.counts.releases > 0 && (
               <Text element="p" size="normal" greyed className={s.note}>
-                {withNums(
-                  `${releases.counts.dayOne.toLocaleString()} on day one · ${releases.counts.firstWeek.toLocaleString()} in the first week`,
-                )}
+                {withNums(countsNote(releases.counts))}
               </Text>
             )}
             {releases ? (

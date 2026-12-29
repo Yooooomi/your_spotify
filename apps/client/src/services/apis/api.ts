@@ -160,8 +160,8 @@ export type ReleaseAlbum = ReleaseRow & {
     "id" | "name" | "images" | "release_date" | "album_type"
   > & { full_artists: Pick<Artist, "id" | "name">[] };
 };
-// Counted over releases (albums and singles) with a known delay for dayOne,
-// firstWeek and medianDays
+// Counted over releases (albums and singles) or songs; dayOne, firstWeek and
+// medianDays only over those with a known delay
 export type ReleaseCounts = {
   releases: number;
   dayOne: number;
@@ -172,6 +172,7 @@ export type ReleasesResponse = {
   songs: ReleaseSong[];
   albums: ReleaseAlbum[];
   counts: ReleaseCounts;
+  songCounts: ReleaseCounts;
 };
 export type OldNewSong = ReleaseSong & { years: number };
 export type FastestArtist = {

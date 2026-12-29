@@ -7,4 +7,4 @@ export {
   ReleaseSection,
   releaseSongRow,
 } from "./ReleaseRows";
-export { oldNewNote, releasedText } from "./releaseNote";
+export { oldNewNote, countsNote, releasedText } from "./releaseNote";

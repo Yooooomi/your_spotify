@@ -62,6 +62,9 @@ export function releaseNote(
   }`;
 }
 
+export const countsNote = (counts: { dayOne: number; firstWeek: number }) =>
+  `${counts.dayOne.toLocaleString()} on day one · ${counts.firstWeek.toLocaleString()} in the first week`;
+
 export const oldNewNote = (row: { releaseDate: string; years: number }) =>
   `Out ${row.releaseDate.slice(0, 4)} · first heard ${plural(row.years, "year")} later`;
 

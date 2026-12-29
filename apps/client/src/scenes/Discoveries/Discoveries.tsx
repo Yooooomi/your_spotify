@@ -7,7 +7,11 @@ import AddToPlaylist from "../../components/AddToPlaylist";
 import { RowsSkeleton } from "../../components/ItemRow";
 import { NB_SHOWN, seeAll } from "../../components/ListPage";
 import PageHero from "../../components/PageHero";
-import { oldNewRow, ReleaseSection } from "../../components/ReleaseRows";
+import {
+  countsNote,
+  oldNewRow,
+  ReleaseSection,
+} from "../../components/ReleaseRows";
 import Section from "../../components/Section";
 import StatStrip from "../../components/StatStrip";
 import Text from "../../components/Text";
@@ -224,9 +228,7 @@ export default function Discoveries() {
           {
             label: "Releases heard",
             value: releases ? releases.counts.releases.toLocaleString() : "—",
-            note:
-              releases &&
-              `${releases.counts.dayOne.toLocaleString()} on day one · ${releases.counts.firstWeek.toLocaleString()} in the first week`,
+            note: releases && countsNote(releases.counts),
           },
           // Always 100% over the whole history, plays per song tell instead,
           // like the Habits trait
